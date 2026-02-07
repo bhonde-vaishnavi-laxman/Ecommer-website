@@ -1,0 +1,109 @@
+<%-include("navbar.ejs")%>
+    <div class="container-fluid bg-white" style="padding-bottom: 100px; padding-top: 50px;">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row ">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-4 ">
+                        <img style="height: 550px; box-shadow: 0px 5px 5px 5px rgb(243, 240, 240);border-radius: 10px ;" src="/upload/<%=product[0].image1%>" id="main_image"><br><br>
+                        <img style="height: 150px; padding: 20px; box-shadow: 0px 5px 5px 5px rgb(243, 240, 240);border-radius: 10px ;" onclick="main_image.src=this.src"
+                            src="/upload/<%=product[0].image2%>">
+                        <img style="height: 150px; padding: 20px; box-shadow: 0px 5px 5px 5px rgb(243, 240, 240);border-radius: 10px ;" onclick="main_image.src=this.src"
+                            src="/upload/<%=product[0].image3%>">
+                        <img style="height: 150px;  padding: 20px;box-shadow: 0px 5px 5px 5px rgb(243, 240, 240);border-radius: 10px ;" onclick="main_image.src=this.src"
+                            src="/upload/<%=product[0].image4%>">
+
+                    </div>
+
+
+
+                    <div class="col-md-1"></div>
+                    <div class="col-md-4 " style="box-shadow: 0px 5px 5px 5px rgb(243, 240, 240);border-radius: 10px ;">
+                        <button
+                            style="height: 40px; width: 150px; border-radius: 10px; background-color:black; box-shadow: 0px 2px 10px 2px rgb(244, 191, 84);">
+                            <%=product[0].product_company%>
+                        </button>
+                        <br>
+                        <h1
+                            style="color: burlywood; font-weight: 900; font-size: 40px; text-shadow: 2px 2px rgb(5, 5, 54);">
+                            <%=product[0].product_name%>
+                        </h1>
+                        <p>Company Name:<%=product[0].product_company%>
+                        </p>
+                        <p>Color:<%=product[0].product_color%>
+                        </p>
+                        <p>Lable:<%=product[0].product_lable%>
+                        </p>
+
+                       <span style="color: black; font-weight: bold;">₹</span> <b style="color: black;" id="price"><i></i>00000</b><br>
+                        <!-- <style>
+                            #box:hover {
+                                background-color: beige;
+                                color: black;
+                                border: 2px solid black;
+                            }
+                            
+                                                    </style> -->
+                        <% price.map(function(val,i){%>
+
+                            <% if(val.product_price > 0){%>
+
+                          
+                            <div class="box" style="display:inline; margin: 5px;">
+                                <button style="border-radius: 20px; margin-right: 10px;" onclick="setprice
+                                ('<%=val.product_price%>',this,'<%=val.id%>')" class="btn_size btn  btn-outline-dark" >
+                                    <%=val.product_size%>  
+                                </button>
+                            </div>
+
+                             <% }%>
+
+                            <%})%>
+                                <button  onclick="add_to_cart()">
+                                    Add To Cart<i class="fa-solid fa-cart-shopping"style="color:rgb(245, 233, 233); margin-left: 10px;" ></i></button>
+
+                                <p>
+                                    <%=product[0].product_details%>
+                                </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var active_product_pricecing_id='';
+
+        function setprice(price,ele,id){
+
+            active_product_pricecing_id=id;
+
+            var price=document.getElementById("price").innerHTML=+price +'/-';
+            $(".btn_size").addClass("btn-outline-dark")
+            ele.classList.remove("btn-outline-dark")
+
+        }
+        function add_to_cart(){
+               var url='/add_to_cart/<%=product[0].product_id%>/'+active_product_pricecing_id;
+        //    console.log(active_product_pricecing_id);
+        //    console.log("<%=product[0].product_id%>")
+
+        console.log(url);
+        location.href=url;
+        }
+
+
+    </script>
+    <%-include("footer.ejs")%>
+
+<!-- 
+    CREATE TABLE cart(
+        cart_id INT PRIMARY KEY AUTO_INCREMENT,
+        product_id INT,
+        id INT,
+        login_id INT,
+        qty INT
+
+    ) -->

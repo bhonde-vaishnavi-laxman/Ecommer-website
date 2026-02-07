@@ -1,0 +1,28 @@
+
+
+<%-include("navbar.ejs")%>
+<div class="container bg-secondary p-5 mt-5">
+<h1 style="text-shadow: 2px 2px snow; text-align: center;">Conatct Details</h1>
+<br>
+    <div class="row">
+        <div class="col-md-sm-12 ">
+            <table class="table table-bordered">
+                <tr>
+                    <th  style="border: 2px solid black;">Sr.no</th>
+                    <th  style="border: 2px solid black;">Name</th>
+                    <th  style="border: 2px solid black;">Email</th>
+                    <th  style="border: 2px solid black;">Message</th>
+                </tr>
+                <% contact_data.map(function(val,i){%>
+                    <tr>
+                        <td  style="border: 2px solid rgb(155, 150, 150);"><%=i+1%></td>
+                        <td  style="border: 2px solid rgb(155, 149, 149);"><%=val.name%></td>
+                        <td  style="border: 2px solid rgb(132, 126, 126);"><%=val.email%></td>
+                        <td  style="border: 2px solid rgb(146, 138, 138);"><%=val.mes%></td>
+                    </tr>
+
+               <% })%>
+
+            </table>
+
+<%-include("footer.ejs")%>  

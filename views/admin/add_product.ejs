@@ -1,0 +1,162 @@
+<%-include("navbar.ejs")%>
+
+
+     <div class="container-fluid bg-white p-4">
+
+          <h1>Add Products</h1>
+
+          <form action="/admin/save_product" method="post" enctype="multipart/form-data">
+<!--categary id -->
+               <div class="row">
+                    <div class="col-md-8 ">
+                         <div class="row">
+                              <div class="col-md-4 mt-5">
+                                   Product categary<b class="text-danger">*</b>
+                                   <!-- <input type="text" class="form-control" name="product_name" required> -->
+                                   <select name="categary_id" class="form-control">
+
+                                        <% categary.map(function(val,i){%>
+                                             <option value="<%=val.categary_id%>">
+                                                  <%=val.categary_name%>
+                                             </option>
+                                             <% })%>
+                                   </select>
+                              </div>
+                              <div class="col-md-4 mt-5">
+                                   Product Name<b class="text-danger">*</b>
+                                   <input type="text" class="form-control" name="product_name" required>
+                              </div>
+
+                              <div class="col-md-4  mt-5">
+                                   Product Company:<b class="text-danger">*</b>
+                                   <input type="text" class="form-control" name="product_company" required list="data">
+                              </div>
+                          <!--company name serching-->
+                              <datalist id="data">
+
+                                   <option>Nike</option>
+                                   <option>Puma</option>
+                                   <option>Adidas</option>
+                                   <option>spike</option>
+                                   <option>Nike</option>
+                                   <option>Lenovo</option>
+
+                              </datalist>
+                              <div class="col-md-4  mt-5">
+                                   Product Color:<b class="text-danger">*</b>
+                                   <input type="text" class="form-control" name="product_color" required>
+                              </div><br><br>
+                              <div class="col-md-4  mt-5">
+                                   Product Label:<b class="text-danger">*</b>
+                                   <select name="product_lable" class=" form-control" required>
+                                        <option></option>
+                                        <option value="featured">Featured</option>
+                                        <option value="best_selling">Best Selling</option>
+                                        <option value="flash">Flash</option>
+                                        <option value="nane">Nane</option>
+                                   </select>
+                              </div>
+                              <br>
+                              <div class="col-md-4  mt-3" required>
+                                   Product Image1:<b class="text-danger">*</b>
+                                   <input type="file" name="image1" class=" form-control">
+                              </div>
+                              <br>
+                              <div class="col-md-4  mt-3" required>
+                                   Product Image2:<b class="text-danger">*</b>
+                                   <input type="file" name="image2" class=" form-control">
+                              </div>
+                              <br>
+                              <div class="col-md-4  mt-3">
+                                   Product Image3:
+                                   <input type="file" name="image3" class=" form-control">
+                              </div>
+                              <br>
+                              <div class="col-md-4  mt-3">
+                                   Product Image4:
+                                   <input type="file" name="image4" class=" form-control">
+                              </div>
+                              <br>
+
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 ">
+                         <h1 class="mb-5">Product Prices</h1>
+                         <div class="row">
+                              <div class="col-md-12">
+                                 <!--product size ,Price,Duplicate Price-->
+
+                                   <% sizes=['XS','S','M','L','XL','XXL'] %>
+                                        <table class="table table-bordered table-warning">
+                                             <thead>
+                                                  <tr>
+                                                       <th>Product SIZE </th>
+                                                       <th>Product Prices</th>
+                                                       <th>Product Duplicate Price </th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <% for(let i=0;i<sizes.length;i++){ %>
+                                                       <tr>
+                                                            <td><input readonly type="text"
+                                                                      class="form-control border border-secondary-subtle text-center"
+                                                                      name="product_size" value="<%= sizes[i] %>" id="">
+                                                            </td>
+                                                            <td><input type="text"
+                                                                      class="form-control border border-secondary-subtle shadow-sm"
+                                                                      name="product_price" value="" id=""></td>
+                                                            <td><input type="text"
+                                                                      class="form-control border border-secondary-subtle shadow-sm"
+                                                                      name="product_duplicate_price" value="" id="">
+                                                            </td>
+                                                       </tr>
+                                                       <% } %>
+                                             </tbody>
+                                        </table>
+                              </div>
+                         </div>
+                    </div>
+                    <!--Product Details-->
+                    <div class="col-md-12 ">
+                         Product Details
+                         <textarea name="product_details" id="editor"></textarea>
+                    </div>
+                    <div class="col-md-5 mt-4">
+                         <button class="btn btn-warning"> Add Product</button>
+
+                    </div>
+               </div>
+          </form>
+
+
+
+
+
+     </div>
+     <br>
+     <br>
+
+
+     <%-include("footer.ejs")%>
+          <!-- 
+
+CREATE TABLE product(
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    categary_id INT,
+    product_name VARCHAR(100),
+    product_company VARCHAT(100),
+    product_color VARCHAR(100),
+    product_lable VARCHAR(100),
+    product_details TEXT,
+    image1 TEXT,
+    image2 TEXT,
+    image3  TEXT) -->
+
+          <!-- CREATE TABLE product_prissing(
+          id INT PRIMARY KEY AUTO_INCREMENT,
+          product_id INT,
+          product_size VARCHAR(50),
+          product_price INT,
+          product_duplicate_price INT
+     ); -->

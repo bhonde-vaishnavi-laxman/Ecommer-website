@@ -1,0 +1,24 @@
+<%-include("navbar.ejs")%>
+<div class="container-fluid bg-white p-4">
+    <form action="/do_login" method="post" enctype="multipart/form-data">
+    <div class="row ">
+    <div class="col-md-5 "></div>
+   <div class="col-md-6  " style="padding-bottom: 150px; padding-top: 30px;">
+
+    UserMoblie:<br>
+    <input type="number" name="moblienumber" class="form-control"><br>
+    password:<br>
+    <input type="number" name="password" class="form-control"><br>
+    <button>Login</button>
+    <br>
+    <a href="/create_account">Create New Account</a>
+        
+    </div>
+    </div>
+    </div>
+    </form>
+    </div>
+    
+
+
+<%-include("footer.ejs")%>

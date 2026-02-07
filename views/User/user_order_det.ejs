@@ -1,0 +1,37 @@
+<%-include("navbar.ejs")%>
+ 
+
+
+    
+
+<div class="container-fluid " >
+    <div class="row">
+            <div class="col-md-6">
+                
+                <div  >
+    <% orderdet.map(function(val,i){%>
+        <div style="background-color: beige; width: 100%;" >
+            <img  style="width: 100px; height: 100px;" src="/<%=val.image1%>">
+            <h2><%=val.order_det_id%></h2>
+             <h2>Product Name:<%=val.product_name%></h2>
+              <h2>Color: <%=val.product_color%></h2>
+               <h4>Price:<%=val.product_price%></h4>
+                <h4>Size: <%=val.product_size%></h4>
+                <h4>Company:<%=val.product_company%></h4>
+                <h4>quantity:<%=val.product_qty%></h4>
+                <h4>Total Price:<%=val.product_total%></h4>
+               
+        </div>
+
+    <%})%>
+</div>
+            </div>
+       
+    </div>
+</div>
+
+
+
+                        
+                                
+<%-include("footer.ejs")%>

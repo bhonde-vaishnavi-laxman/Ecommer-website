@@ -1,0 +1,31 @@
+<%-include("navbar.ejs")%>
+<div class="container-fluid bg-white p-4">
+    <form action="/create_aaccout" method="post" enctype="multipart/form-data">
+    <div class="row ">
+    <div class="col-md-4 "></div>
+   <div class="col-md-5  " style="padding-bottom: 150px; padding-top: 30px;">
+   
+
+        UserName:<br>
+    <input type="text" name="UserName" class="form-control" style="width: 100%;"><br>
+    UserEmail:<br>
+    <input type="email" name="email" class="form-control" style="width: 100%;"><br>
+    UserMoblie:<br> 
+    <input type="number" name="moblienumber" class="form-control" style="width: 100%;"><br>
+
+        
+    password:<br>
+    <input type="number" name="password" class="form-control" style="width: 100%;"><br>
+    <button>Create New Account</button>
+    <br>
+    <a href="/login">Login</a>
+        
+    </div>
+    </div>
+    </div>
+    </form>
+    </div>
+    
+
+
+<%-include("footer.ejs")%>

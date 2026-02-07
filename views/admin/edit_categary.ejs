@@ -1,0 +1,53 @@
+<style>
+   form{
+      border: 3px solid black;
+      height: 150px ;
+      width: 50%;
+      align-items: center;
+      text-align:center;
+      padding-top: 40px;
+      margin-left: 350px;
+      background-color: rgb(184, 226, 242);
+      border-radius: 5px;
+   }
+   textarea{
+      height: 70px;
+      width: 60%;
+      border-radius: 5px;
+      margin-top: 10px;
+
+   }
+   input{
+      height: 40px;
+      width: 60%;
+      border-radius: 5px;
+      margin-top: 10px;
+   }
+   button{
+      height: 40px;
+      width: 40%;
+      background-color: #ffaa00;
+      border-radius: 10px;
+   }
+
+</style>
+<!--edit categary-->
+<div class="container-fluid bg-white p-4">
+    <h1 style="text-align: center;">Dispaly categary</h1>
+    <input type="hidden" name="id" value="<%=edit_cat[0].id %>">
+    <form action="/admin/edit_categary" method="post">
+    <div class="row">
+          <div class="col-md-12 mt-4">
+            categary name
+             <input type="text" class="form-control" name="categary_name" value="<%=edit_cat[0].categary_name%>">
+
+
+            </div><br>
+            <div class="col-md-5 mt-4">
+<button class="btn btn-warning"> save categary </button>             
+
+            </div>
+            </div>
+ </form>
+</div>
+<%-include("footer.ejs")%>

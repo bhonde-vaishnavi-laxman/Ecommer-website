@@ -1,0 +1,46 @@
+<%-include("navbar.ejs")%>
+<div class="container-fluid bg-white p-4">
+    <h1>categary</h1>
+    <form action="/admin/categary" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <!--add categary-->
+          <div class="col-md-12 mt-4">
+            categary name
+             <input type="text" class="form-control" name="categary_name">
+
+
+            </div>
+            <div class="col-md-5 mt-4">
+<button class="btn btn-warning"> save categary </button>             
+
+            </div>
+            </div>
+ </form>
+</div>
+<br>
+<br>
+<div class="container-fluid bg-white p-4">
+
+    <table border="1" width="100%" class="table table-striped">
+        <tr>
+            <th>Sr.No</th>
+            <th>
+            categary name
+            </th>
+            <th>Action</th>
+        </tr>
+        <% categary.map(function(val,i){%>
+            <tr>
+                <td><%=i+1%></td>
+                <td><%=val.categary_name%></td>
+                <td>
+                    <a href="/admin/delete_cat/<%=val.categary_id%>"><i class="fa-solid fa-trash" style="color: red; height: 30px; width: 30px;background-color: rgb(251, 200, 208); padding-top: 5px; border: 2px solid black;margin: 5px; "></i></a>
+                    <a href="/admin/edit/<%=val.categary_id%>"><i class="fa-solid fa-pen-to-square" style="color: rgb(44, 5, 239); height: 30px; width: 30px;background-color: rgb(189, 199, 253); padding-top: 5px; border: 2px solid black; margin: 5px;"></i></a>
+                </td>
+                </tr>
+
+       <% })%>
+    </table>
+</div>
+
+<%-include("footer.ejs")%>

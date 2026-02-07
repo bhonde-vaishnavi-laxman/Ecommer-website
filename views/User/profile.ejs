@@ -1,0 +1,89 @@
+<%-include("navbar.ejs")%>
+
+<style>
+    body{
+    margin-top:20px;
+    color: #1a202c;
+    text-align: left;
+    background-color: #e2e8f0;    
+}
+.main-body {
+    padding: 15px;
+}
+.card {
+    box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 0 solid rgba(0,0,0,.125);
+    border-radius: .25rem;
+}
+
+.card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 1rem;
+}
+
+.mb-3, .my-3 {
+    margin-bottom: 1rem!important;
+}
+
+.bg-gray-300 {
+    background-color: #e2e8f0;
+}
+.h-100 {
+    height: 100%!important;
+}
+.shadow-none {
+    box-shadow: none!important;
+}
+
+</style>
+
+<form action="/profiles" method="post">
+    
+    <div class="container" >
+    <div class="main-body">
+    
+        
+    
+          <div class="row gutters-sm">
+            <div class="col-md-4"></div>
+            <div class="col-md-5 mb-3 " style="box-shadow: 0px 0px 5px 5px rgb(175, 132, 240), 0px 0px 10px 10px rgb(240, 190, 132),0px 0px 5px 15px skyblue">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex flex-column align-items-center text-center">
+                    <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="Admin" class="rounded-circle" width="150"> 
+                    
+                    <div class="mt-3 ">
+                      <h2> <%=proflie[0].UserName %> </h2>
+                      <p class="text-secondary"><%=proflie[0].email %></p>
+                      <p class="text-muted font-size-sm">+91<%=proflie[0].moblienumber %></p>
+                    
+                      <a href="/edit_profile"class="btn btn-primary" name="edit_profile">Edit Profile</a>
+                      <a href="/login_up" class="btn btn-primary" name="login">Change Password</a>
+                     <a  href="/order_dets"class="btn btn-primary" name="order_dets">order detalis</a>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+          
+            </div>
+            
+          </div>
+
+        </div>
+    </div>
+</form>
+
+<br>
+<%-include("footer.ejs")%>

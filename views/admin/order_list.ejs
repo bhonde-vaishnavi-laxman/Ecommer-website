@@ -1,0 +1,80 @@
+<head>
+    <!-- Required meta tags-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="au theme template">
+    <meta name="author" content="Hau Nguyen">
+    <meta name="keywords" content="au theme template">
+
+    <!-- Title Page-->
+    <title>Dashboard</title>
+
+    <!-- Fontfaces CSS-->
+    <link href="/admin/css/font-face.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/fontawesome-7.0.1/css/all.min.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet" media="all">
+
+    <!-- Bootstrap CSS-->
+    <link href="/admin/vendor/bootstrap-5.3.8.min.css" rel="stylesheet" media="all">
+
+    <!-- Vendor CSS-->
+    <link href="/admin/css/aos.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/css-hamburgers/hamburgers.min.css" rel="stylesheet" media="all">
+    <link href="/admin/css/swiper-bundle-11.2.10.min.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/perfect-scrollbar/perfect-scrollbar-1.5.6.css" rel="stylesheet" media="all">
+
+    <!-- Main CSS-->
+    <link href="css/theme.css" rel="stylesheet" media="all">
+<!--ck editer-->
+<style>
+    body{
+        background-color: gainsboro;
+    }
+    th{
+        height: 60px;
+        border: 2px solid black;
+        border-bottom: 2px solid black;
+        text-align: center;
+        background-color: rgb(247, 212, 223);
+    }
+    tr{
+         border: 2px solid gainsboro
+    }
+    td{
+         border: 2px solid gainsboro;
+        text-align: center;
+    }
+</style>
+<script src="https://cdn.ckeditor.com/ckeditor5/12.0.0/classic/ckeditor.js"></script>
+</head>
+<div class="container bg-secondary p-5 mt-5">
+    <h1 style="text-transform: capitalize;"><%=status%>List</h1><br>
+    <div class="row">
+        <div class="col-md-sm-12 ">
+            <table class="table table-bordered" >
+                <tr>
+                
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;" >Action</th>
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;">sr.No</th>
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;">Customer Name</th>
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;">Customer Mobile</th>
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;">Customer Address</th>
+                    <th style="background-color: rgb(249, 221, 230); padding-top: 25px; border-bottom: 2px solid black;">Amount</th>
+                </tr>
+                <% orders.map(function(val,i){%>
+
+                    <tr>
+                   <td>
+                    <a href="/admin/order_info/<%=val.order_id%>" class="btn btn-warning">Details</a>
+                   </td>
+                  <td><%=i+1%></td>
+                  <td><%=val.customer_name%></td>
+                  <td><%=val.customer_mobile%></td>
+                  <td><%=val.landmark%>,<%=val.city%>,<%=val.district%>,<%=val.state%></td>
+                  <td><%=val.order_amount%>-<%=val.payment_type%></td>
+                    </tr>
+                              <%})%>
+                  
+            </table>
+        </div>
+    </div>

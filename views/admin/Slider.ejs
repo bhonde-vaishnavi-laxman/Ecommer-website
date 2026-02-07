@@ -1,0 +1,95 @@
+<%-include("navbar.ejs")%>
+<div class="container-fluid bg-white p-4">
+    <h1>Slider</h1>
+    <form action="/admin/slider" method="post" enctype="multipart/form-data">
+    <div class="row">
+          <div class="col-md-4 mt-4">
+            Enetr title:
+            <input  type="text" name="slider_title"  class="form-control" >
+        </div>
+
+        <div class="col-md-8 ">
+           details:<textarea name="slider_details" class="form-control mt-4" id="editor"></textarea>
+        </div>
+
+         <div class="col-md-4 mt-4">
+            Button URL:
+            <input  type="text" name="button"  class="form-control" >
+        </div>
+         <div class="col-md-4 mt-4">
+            Button Text:
+            <input  type="text" name="button_text"  class="form-control">
+        </div>
+        <div class="col-md-4 mt-4">
+           slider image:
+            <input  type="file" name="slider_image"  class="form-control" >
+        </div>
+
+          <div class="col-md-12 mt-4 text-center">
+           <button class=" btn btn-warning"> Add Slider</button>
+        </div>
+ 
+        </div>
+        </form>
+        </div>
+
+
+
+        <div class="container-fluid bg-white p-4">
+
+         <style>
+            tr{
+               border: 3px solid black;
+            }
+             th{
+               text-align: center;
+               border: 3px solid black;
+            }
+            td{
+               text-align: center;
+               border: 2px solid rgb(102, 98, 98);
+            }
+         </style>
+             <h1 style="text-align: center; text-shadow: 2px 2px red;">Slider detalis</h1><br><br>
+
+             <div class="row">
+              <table border="1"  class="table table-striped">
+                <tr>
+                  <th>Sr.NO</th>
+                  <th>Slider Title</th>
+                  <th>Slider Details</th>
+                  <th> Slider button</th>
+                  <th>Slider button text</th>
+                  <th>Slider Image </th>
+                  <th colspan="2"> Action</th>
+               </tr>
+
+               <% slider.map(function(item,i){%>
+                  <tr>
+                     <td><%=i+1%></td>
+                     <td><%=item.slider_title%></td>
+                     
+                     <td><%=item.slider_details%></td>
+                     
+                     <td><%=item.button%></td>
+                     <td><%=item.button_text%></td>
+                     <td>
+                        <img src="/<%=item.slider_image%> " style="width: 400px;">
+                     </td>
+                     <td>
+                        <a href="/admin/delete/<%=item.id%>"><i class="fa-solid fa-trash" style="color: red; height: 30px; width: 30px;background-color: rgb(251, 200, 208); padding-top: 5px; border: 2px solid black;margin: 5px; "></i></a> 
+                     </td>
+                     <td>
+                        <a href="/admin/edit_slider/<%=item.id%>"><i class="fa-solid fa-pen-to-square" style="color: rgb(44, 5, 239); height: 30px; width: 30px;background-color: rgb(189, 199, 253); padding-top: 5px; border: 2px solid black; margin: 5px;"></i></a>
+                     </td>
+                     
+                  </tr>
+
+              <% })%>
+              </table>
+
+             </div>
+
+
+        </div>
+<%-include("footer.ejs")%>

@@ -1,0 +1,29 @@
+<%-include("navbar.ejs")%>
+<div class="container-fluid bg-white p-4">
+    <form action="/update_profilet" method="post" enctype="multipart/form-data">
+    <div class="row ">
+    <div class="col-md-4 "></div>
+   <div class="col-md-5  " style="padding-bottom: 150px; padding-top: 30px;">
+   
+    <input type="number" name="login_id" value="<%=edit[0].login_id%>">
+
+        UserName:<br>
+    <input type="text" name="UserName" class="form-control" style="width: 100%;"  value="<%=edit[0].UserName%>"><br>
+    UserEmail:<br>
+    <input type="email" name="email" class="form-control" style="width: 100%;"  value="<%=edit[0].email%>"><br>
+    UserMoblie:<br> 
+    <input type="number" name="moblienumber" class="form-control" style="width: 100%;"  value="<%=edit[0].moblienumber%>"><br>
+
+    <button>Update Account</button>
+    <br>
+    <a href="/login">Login</a>
+        
+    </div>
+    </div>
+    </div>
+    </form>
+    </div>
+    
+
+
+<%-include("footer.ejs")%>

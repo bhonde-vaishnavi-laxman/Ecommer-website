@@ -1,0 +1,149 @@
+<head>
+    <!-- Required meta tags-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="au theme template">
+    <meta name="author" content="Hau Nguyen">
+    <meta name="keywords" content="au theme template">
+
+    <!-- Title Page-->
+    <title>Dashboard</title>
+
+    <!-- Fontfaces CSS-->
+    <link href="/admin/css/font-face.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/fontawesome-7.0.1/css/all.min.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/mdi-font/css/material-design-iconic-font.min.css" rel="stylesheet" media="all">
+
+    <!-- Bootstrap CSS-->
+    <link href="/admin/vendor/bootstrap-5.3.8.min.css" rel="stylesheet" media="all">
+
+    <!-- Vendor CSS-->
+    <link href="/admin/css/aos.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/css-hamburgers/hamburgers.min.css" rel="stylesheet" media="all">
+    <link href="/admin/css/swiper-bundle-11.2.10.min.css" rel="stylesheet" media="all">
+    <link href="/admin/vendor/perfect-scrollbar/perfect-scrollbar-1.5.6.css" rel="stylesheet" media="all">
+
+    <!-- Main CSS-->
+    <link href="css/theme.css" rel="stylesheet" media="all">
+<!--ck editer-->
+<script src="https://cdn.ckeditor.com/ckeditor5/12.0.0/classic/ckeditor.js"></script>
+</head>
+
+<div class="container-fluid bg-warning p-4">
+    <div class="row">
+        <h1 style="background-color: rgb(228, 224, 224); text-align: center;">Product views</h1>
+        <div style=" border-radius: 10px; width: 1000px; height:auto; text-align: center; background-color: rgb(186, 222, 237)" class="container mt-1 pt-5">
+
+<div class="row">
+<!--product info detalis-->
+         <div class="col-md-4">
+             <b>product Name</b>
+            <p><%=product_info[0].product_name %></p>
+         </div>
+         <div class="col-md-4">
+             <b>product Company</b>
+            <p><%=product_info[0].product_company %></p></div>
+
+         <div class="col-md-4">
+             <b>product Label</b>
+            <p><%=product_info[0].product_lable %></p>
+         </div>
+
+
+
+         <div class="col-md-4 mt-3">
+            <b>product Color</b>
+            <p><%=product_info[0].product_color %></p>
+</div>
+
+<% product_price.map(function(val,i){%>
+<div class="col-md-4 mt-3">
+            <b>product Size</b>
+            <p><b><%=product_price[i].product_size %></b> &#8377;<%=product_price[i].product_price %>         &#8377; <del><%=product_price[i].product_duplicate_price %></del></p>
+</div>
+
+<%})%>
+
+<div class="col-md-4 mt-3">
+            <b>product Images</b><br>
+            <img src="/upload/<%=product_info[0].image1%>">
+</div>
+
+<div class="col-md-4 mt-3">
+            <b>product Images</b><br>
+            <img src="/upload/<%=product_info[0].image2%>">
+</div>
+
+
+<div class="col-md-4 mt-3">
+            <b>product Images</b><br>
+            <img src="/upload/<%=product_info[0].image3%>">
+</div>
+
+
+<div class="col-md-4 mt-3">
+            <b>product Images</b><br>
+            <img src="/upload/<%=product_info[0].image4%>">
+</div>
+
+
+<div class="col-md-12 mt-3">
+            <b>product Details</b>
+            <textarea name="" class="form-control bg-info" ><%=product_info[0].product_details%></textarea>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+            
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+

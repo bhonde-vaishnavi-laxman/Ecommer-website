@@ -1,0 +1,76 @@
+<!--form-->
+<style>
+   form{
+      border: 3px solid black;
+      height: 690px ;
+      width: 50%;
+      align-items: center;
+      text-align:center;
+      padding-top: 40px;
+            border-radius: 5px;
+      margin-left: 350px;
+      background-color: rgb(184, 226, 242);
+   }
+   textarea{
+      height: 70px;
+      width: 60%;
+      border-radius: 5px;
+      margin-top: 10px;
+
+   }
+   input{
+      height: 40px;
+      width: 60%;
+      border-radius: 5px;
+      margin-top: 10px;
+   }
+   button{
+      height: 40px;
+      width: 40%;
+      background-color: #ffaa00;
+      border-radius: 10px;
+   }
+
+</style>
+<head>
+   
+</head>
+<!--home page slider edit-->
+<div class="container bg-white p-4 border-2">
+    <h1 style="text-align: center;"> Update Slider</h1>
+    <form action="/admin/updateslider" method="post" enctype="multipart/form-data">
+    <div class="row">
+          <div class="col-md-4 mt-4">
+            <input type="hidden" name="id" id="" value="<%=slider_info[0].id%>">
+            <label> Enetr title:</label><br>
+            <input  type="text" name="slider_title"  class="form-control"  value="<%=slider_info[0].slider_title%>">
+        </div><br>
+   <div class="col-md-8">
+           <label>details:</label>
+           <br><textarea name="slider_details" class="form-control mt-4"><%=slider_info[0].slider_details%></textarea>
+        </div><br>
+         <div class="col-md-4 mt-4">
+            <label>Button URL:</label><br>
+            <input  type="text" name="button"  class="form-control" value="<%=slider_info[0].button%>" >
+        </div><br>
+         <div class="col-md-4 mt-4">
+           <label> Button Text:</label><br>
+            <input  type="text" name="button_text"  class="form-control" value="<%=slider_info[0].button_text%>">
+        </div><br>
+        <div class="col-md-3 mt-4">
+           <label>slider image:</label><br>
+            <input  type="file" name="slider_image"  class="form-control"  >
+        </div><br>
+        
+         <div class="col-md-1  mt-4  pb-5">
+            <label>show image</label><br>
+            <img src="/<%=slider_info[0].slider_image%>">
+          <div class="col-md-12 mt-4 text-center"><br>
+           <button class=" btn btn-warning">Update_Slider</button>
+        </div>
+        </div>
+        </form>
+        </div>
+
+
+<%-include("footer.ejs")%>

@@ -1,0 +1,38 @@
+<%-include("navbar.ejs")%>
+
+<div class="container-fluid bg-white p-4">
+    <div class="row">
+        <div class="col-md-12">
+       <h1>Products List</h1>
+       <table class="table table-striped text-center">
+        <tr>
+            <th>Action</th>
+            <th>Sr.No</th>
+            <th>Product Name</th>
+            <th> Company</th>
+            <th> Color</th>
+            <th> Label</th>
+            <th>price range</th>
+        </tr>
+        <% product_info.map(function(val,i){%>
+             
+            <tr>
+                <td>
+                    <a href="/admin/view_product/<%=val.product_id%>"><i class="fa-solid fa-street-view" style="color: rgb(20, 209, 33); height: 30px; width: 30px;background-color: rgb(217, 232, 240); padding-top: 5px; border: 2px solid black;margin: 5px; "></i></a>
+                    <a href="/admin/edit_product/<%=val.product_id%>"><i class="fa-solid fa-pen-to-square"style="color:blue; height: 30px; width: 30px;background-color:rgb(217, 232, 240); padding-top: 5px; border: 2px solid black;margin: 5px; "></i></a>
+                    <a href="/admin/delete_product/<%=val.product_id%>"><i class="fa-regular fa-trash-can" style="color: red; height: 30px; width: 30px;background-color:rgb(217, 232, 240); padding-top: 5px; border: 2px solid black;margin: 5px; "></i></a>
+
+                </td>
+                <td><%=i+1%></td>
+                <td><%=val.product_name%></td>
+                <td><%=val.product_company%></td>
+                <td><%=val.product_color%></td>
+                <td><%=val.product_lable%></td>
+                <td>&#8377;<%=val.price%>-<%=val.product_duplicate_price%></td>
+            </tr>
+        <%})%>
+       </table>
+        </div>
+    </div>
+</div>
+<%-include("footer.ejs")%>

@@ -1,0 +1,120 @@
+<%-include("navbar.ejs")%>
+<form action="/order" method="post">
+    <div class="container-fluid bg-white p-4" style="margin-top: 50px; margin-bottom: 50px;">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6">
+                                Enetr name:<br>
+                                <input type="text" style="width: 100%;" name="customer_name" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr Moblie:<br>
+                                <input type="number" style="width: 100%;" name="customer_mobile" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr State:<br>
+                                <input type="text" style="width: 100%;" name="state" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr District:<br>
+                                <input type="text" style="width: 100%;" name="district" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr City:<br>
+                                <input type="text" style="width: 100%;" name="city" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr Area:<br>
+                                <input type="text" style="width: 100%;" name="area" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr Landmark:<br>
+                                <input type="text" style="width: 100%;" name="landmark" class="form-control">
+
+                            </div>
+                            <div class="col-md-6">
+                                Enetr Pincode:<br>
+                                <input type="number" style="width: 100%;" name="pincode" class="form-control">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <hr>
+                        <h4>Order summary</h4>
+                        <hr>
+                        <% var sum=0%>
+                            <% cart.map(function(val,i){%>
+                                <div class="d-flex justify-content-between">
+                                    <p>
+                                        <%=val.product_name%> <b>x</b>
+                                            <%=val.qty%>
+                                    </p>
+                                    <p>&#8377;<%=val.product_price * val.qty%>
+                                    </p>
+
+                                </div>
+                                <% sum +=(val.product_price*val.qty)%>
+                                    <% })%>
+                                        <hr>
+                                        <div class="d-flex justify-content-between">
+
+                                            <p>Total Product Amount:</p>
+                                            <p>&#8377;<%=sum%>
+                                            </p>
+
+                                        </div>
+                                        <p>Select your Payment type
+                                        </p>
+                                        <select class="form-control" name="payment_type" >
+                                            style="text-align: center;  background-color: rgb(213, 217, 214);">
+                                            <option value="">Select your Payment type</option>
+                                            <option value="online">Online Payment</option>
+                                            <option value="offline">Cash On Delivery</option>
+                                        </select>
+                    </div>
+                </div>
+                <div class="col-md-12 text-center">
+                    <button>Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </form>
+    <br><br>
+    <%-include("footer.ejs")%>
+
+
+    <!-- CREATE TABLE order_tbl(
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name VARCHAR(100),
+    customer_mobile VARCHAR(15) ,
+    state VARCHAR(50),
+    district VARCHAR(50),
+    city VARCHAR(50),
+    area VARCHAR(50),
+    landmark VARCHAR(100),
+    pincode VARCHAR(10),
+    payment_type ENUM('online','offline') NOT NULL
+    order_date DATE,
+    order_amount VARCHAR(100),
+    payment_status VARCHAR(100),
+    transaction_id VARCHAR(100),
+    order_status VARCHAR(100),
+    dispatched_date VARCHAR(100),
+    delivered_date VARCHAR(100),
+    cancelled_date VARCHAR(100),
+    rejected_date VARCHAR(100),
+    return_date VARCHAR(100),
+); -->
